@@ -20,7 +20,7 @@
 - [v1.3a 패치와 안내 다운로드](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3a)
 - [변경 내역](docs/RELEASE_NOTES_V1_3A.md) · [적용 안내](docs/RELEASE_README_V1_3A.md) · [검증 범위](docs/FINAL_VALIDATION_V1_3A.md)
 
-**v1.3은16MiB 결과를 만드는 누적 BPS입니다.** 맵 목록·지역명·갈아입기 표시와 메뉴 가독성을 수정하고 기존 번역·표기·성능 최적화를 유지합니다. 일본판 B3TJ 원본에 한 번 적용하세요. 전체 게임·모든 분기 또는 모든 기종 호환을 보증하지 않습니다.
+**v1.3은 16MiB 결과를 만드는 누적 BPS입니다.** 맵 목록·지역명·갈아입기 표시와 메뉴 가독성을 수정하고 기존 번역·표기·성능 최적화를 유지합니다. 일본판 B3TJ 원본에 한 번 적용하세요. 전체 게임·모든 분기 또는 모든 기종 호환을 보증하지 않습니다.
 
 - [v1.3 패치와 안내 다운로드](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3)
 - [v1.3 릴리스 노트](docs/RELEASE_NOTES_V1_3.md)
