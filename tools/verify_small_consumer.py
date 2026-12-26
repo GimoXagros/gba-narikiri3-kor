@@ -34,9 +34,45 @@ class Fixture:
         return bytes(self.uc.mem_read(0x0600c000+index*32,32))
     def pixels(self):return b''.join(self.tile(x,y) for y in range(32) for x in range(32))
 
+
+def check_item_redraw(f):
+    """The first two glyphs are still live in different maps during a page turn."""
+    u=f.uc
+    d=0x02004000
+    def word(addr,value):
+        u.mem_write(addr,struct.pack('<I',value))
+    u.mem_write(0x02000001,b'\x01')
+    word(0x02001d68,d+0x10000)
+    u.mem_write(d+0x10000,b'\xff'*128)
+    word(0x02003380,d+0x11000)
+    word(d+0x11680,d+0x12000)
+    u.mem_write(d+0x12000,bytes(range(66,72)))
+    u.mem_write(d,bytes([9,1,29,13,9,2,1,13]))
+    word(d+256,d)
+    word(d+276,0x080cadd1)
+    u.mem_write(d+282,struct.pack('<HHH',6,6,0))
+    u.mem_write(0x0600f800,struct.pack('<H',0xd070))
+    u.mem_write(0x03000060,struct.pack('<H',0xd071))
+    glyphs=bytes(range(64))
+    u.mem_write(0x0600ce00,glyphs)
+    u.reg_write(UC_ARM_REG_R0,d+256)
+    u.reg_write(UC_ARM_REG_SP,0x03007e00)
+    u.reg_write(UC_ARM_REG_LR,0x0203fff1)
+    u.emu_start(0x08004489,0x0203fff0,count=500000)
+    if u.reg_read(UC_ARM_REG_PC)!=0x0203fff0 or u.reg_read(UC_ARM_REG_SP)!=0x03007e00:
+        raise ValueError('Item redraw did not return cleanly')
+    if u.mem_read(0x0600ce00,64)!=glyphs:
+        raise ValueError('Item redraw overwrote a displayed or pending glyph')
+    cells=struct.unpack('<640H',u.mem_read(0x03000060,1280))
+    if not any(0x72 <= (x&1023) < 0xee for x in cells):
+        raise ValueError('Empty item redraw')
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--rom',type=Path,required=True);p.add_argument('--legacy',type=Path,required=True);p.add_argument('--glyphs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     rom=a.rom.read_bytes();legacy=a.legacy.read_bytes();glyphs=json.loads(a.glyphs.read_text(encoding='utf-8'))
+    # v1.3c skips AE..B2 including all three button tiles.
+    capacity=121 if rom[0xfc6c44:0xfc6c46]==b'\x05\x36' else 124
     chars=list(hangul_map().values());checked=0;skill_cases=0;icon_cases=0
     fallback=[b'ABC 012!?', 'ｸﾚｽ ﾌﾞﾗｳﾝ ﾎﾜｲﾄ'.encode('cp932'),b'\x12'+ 'ｼｲﾅ ｽｽﾞ'.encode('cp932')+b'\x12', 'ﾊﾟﾋﾟﾌﾟﾍﾟﾎﾟ ｶﾞｷﾞｸﾞｹﾞｺﾞ'.encode('cp932')]
     for mode in (0,1):
@@ -77,12 +113,18 @@ def main():
         for c in chars:
             key=''.join(glyphs[c])
             if key not in seen:seen.add(key);unique.append(c)
-        f.draw(encode(''.join(unique[:124])))
-        coords=[(1+i%30,1+i//30) for i in range(124)]
+        f.draw(encode(''.join(unique[:capacity])))
+        coords=[(1+i%30,1+i//30) for i in range(capacity)]
         before=[f.tile(x,y) for x,y in coords]
-        f.draw(encode(unique[124]),clear=False,x=20,y=10)
+        if len(set(before))!=capacity or f.atlas[0x2f*32:0x30*32] in before:raise ValueError('Premature exhaustion')
+        f.draw(encode(unique[capacity]),clear=False,x=20,y=10)
         if f.tile(20,10)!=f.atlas[0x2f*32:0x30*32]:raise ValueError('Exhaustion did not visibly signal ?')
         if before!=[f.tile(x,y) for x,y in coords]:raise ValueError('Exhaustion evicted visible glyphs')
+        if capacity==121:
+            check_item_redraw(Fixture(rom,mode))
+            f.draw(icons,clear=False,x=1,y=8)
+            if [f.tile(x,8) for x in range(1,20)]!=expected_icons:raise ValueError('Exhaustion damaged buttons')
+            icon_cases+=19
         # Every linked skill name must pass the emitted pointer + original
         # consumer, including the formatter-free canonical Hangul bytes.
         if len(rom)>0x1000000 and int.from_bytes(rom[0x741ddc:0x741de0],'little')>=0x09000000:
@@ -93,6 +135,6 @@ def main():
     result=dict(status='PASS',claim='Isolated original Thumb consumer execution, not whole-game runtime',
         rom_sha256=hashlib.sha256(rom).hexdigest(),glyph_mode_cases=checked,kana_ascii_control_cases=24,live_label_cases=2,cache_capacity_and_exhaustion_cases=2,skill_consumer_cases=skill_cases,
         button_graphic_preservation_cases=icon_cases,
-        limits=['Not all callers or font loaders covered','124-slot exhaustion is a verified development-only failure signal, not release behavior','No persistence or gameplay claim'])
+        capacity=capacity,limits=['Not all callers or font loaders covered','Exhaustion is forced in a synthetic fixture','No persistence or gameplay claim'])
     a.out.write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps(result))
 if __name__=='__main__':main()

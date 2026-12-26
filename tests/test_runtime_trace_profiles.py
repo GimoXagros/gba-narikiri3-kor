@@ -31,6 +31,9 @@ class RuntimeTraceProfiles(unittest.TestCase):
     def test_v13b_exact_identity_and_rejection(self):
         self.check_exact_identity_and_rejection("v13b")
 
+    def test_v13c_exact_identity_and_rejection(self):
+        self.check_exact_identity_and_rejection("v13c")
+
     def test_legacy_unknown_identity_keeps_existing_fallback(self):
         self.assertIsNone(timing_reference('unknown', 'unknown', 'unknown'))
 

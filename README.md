@@ -6,14 +6,20 @@
 
 짜알님의 기존 한국어화 1.1을 계승해 Xagros가 진행하는 프로젝트입니다. 기존 제작자 표기와 크레딧, 로고 attribution, 폰트·도구 라이선스 고지를 유지합니다.
 
+**[v1.3c 프리릴리즈](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c)**
+
+아이템·도감·의상·상점 목록을 넘길 때 이전 줄과 새 줄의 글자가 섞이는 문제를 고쳤습니다. 일본판 B3TJ에 누적 BPS를 한 번 적용하세요. 결과는 16MiB이고 기존 대사와 반각 공백, 줄바꿈을 유지합니다. mGBA와 VBA-Next에서 목록 이동과 첫 저장·재실행을 확인했습니다. 실기는 아직 검수하지 않았습니다.
+
+- [패치 ZIP](https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.3c/ND3_Korean_v1.3c.zip) · [적용 안내](docs/RELEASE_README_V1_3C.md) · [검증 기록](docs/FINAL_VALIDATION_V1_3C.md) · [변경 내역](docs/RELEASE_NOTES_V1_3C.md)
+
+## 이전 버전
+
 **v1.3b 프리릴리즈는 아이템·도감 설명과 안내문의 반각 공백·줄바꿈을 보완하고 목록 전환을 최적화한 16MiB 누적 BPS입니다.** 일본판 B3TJ에 한 번 적용합니다. CPU·두 PC 코어·소스 재현·패키지 검증을 통과했습니다. 실기 검수는 사용자 요청에 따라 배포 후 진행합니다.
 
 - [v1.3b 릴리스 페이지](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b) — 2026-10-30 공개 프리릴리즈
 - [변경 내역](docs/RELEASE_NOTES_V1_3B.md) · [적용 안내](docs/RELEASE_README_V1_3B.md) · [검증 범위](docs/FINAL_VALIDATION_V1_3B.md)
 
-`ND3_Korean_v1.3b.zip`을 새 폴더에 모두 푼 뒤, 그 폴더에서 [적용 안내](docs/RELEASE_README_V1_3B.md)의 명령을 실행하세요. 패치·적용기·명세를 함께 두어야 합니다. 최신 정식 릴리스는 [v1.3](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3)이며 v1.3a와 v1.3b는 프리릴리즈입니다.
-
-아래는 이전 공개 버전 기록입니다.
+`ND3_Korean_v1.3b.zip`을 새 폴더에 모두 푼 뒤, 그 폴더에서 [적용 안내](docs/RELEASE_README_V1_3B.md)의 명령을 실행하세요. 패치·적용기·명세를 함께 두어야 합니다. 최신 정식 릴리스는 [v1.3](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3)이며 v1.3a부터 v1.3c까지는 프리릴리즈입니다.
 
 **v1.3a는 16MiB를 유지하며 반각 공백, 대화 줄바꿈과 메뉴 가독성을 개선한 누적 BPS입니다.** 일본판 B3TJ에 한 번 적용하세요. 이번 후보의 실기 검수는 사용자 요청에 따라 배포 후 진행합니다.
 

@@ -59,7 +59,7 @@ def phase(a):
         probe.lib.retro_unload_game();probe.lib.retro_deinit()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--core',type=Path,required=True);p.add_argument('--rom',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=['first-save','reload']);p.add_argument('--trace-set',choices=['legacy','v13a','v13b'],default='legacy');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--core',type=Path,required=True);p.add_argument('--rom',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=['first-save','reload']);p.add_argument('--trace-set',choices=['legacy','v13a','v13b','v13c'],default='legacy');a=p.parse_args()
     if a.phase:phase(a);return
     a.out.mkdir(parents=True,exist_ok=False)
     for name in ('first-save','reload'):

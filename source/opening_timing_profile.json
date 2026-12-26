@@ -540,6 +540,26 @@
       "normalized_state_sha256": "439a1bf22c6323169984dc9eb24d393a3dcbf5ba16b32aa9524209c699898e56",
       "evidence_sha256": "3b0352248bd1efccf070ac77d18b2aa0d636aff17fe498dc737dcff4c54ec172",
       "evidence_path": "output/v13b/runtime-final-23/vba/opening/DISCOVERY.json"
+    },
+    {
+      "rom_sha256": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "trace_sha256": "b4040738e0997f1365893046923cafef43ea305156417721a7eeb095c88f04bb",
+      "reload_trace_sha256": "ce05b7035e2826eeeb6efe2ecdaa64ea15fd2723dbfaac52038d73ccefb1a5e4",
+      "saved_timer": 19428,
+      "normalized_state_sha256": "439a1bf22c6323169984dc9eb24d393a3dcbf5ba16b32aa9524209c699898e56",
+      "evidence_sha256": "6834126663324c821780fc2da39170c2247442a4a709ac2aea2cbd091e4b8214",
+      "evidence_path": "output/v13c/try5/mgba/opening/DISCOVERY.json"
+    },
+    {
+      "rom_sha256": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38",
+      "core_sha256": "d44bac8b74eef4e61e1e5cba7678f7ce78e949d44becd3b2a5d813b79c8c6372",
+      "trace_sha256": "b4040738e0997f1365893046923cafef43ea305156417721a7eeb095c88f04bb",
+      "reload_trace_sha256": "ce05b7035e2826eeeb6efe2ecdaa64ea15fd2723dbfaac52038d73ccefb1a5e4",
+      "saved_timer": 19427,
+      "normalized_state_sha256": "439a1bf22c6323169984dc9eb24d393a3dcbf5ba16b32aa9524209c699898e56",
+      "evidence_sha256": "b225de8ac1c31dfa8488efcd9bf5d3c3d361b5f8210591012b70b11d31cd146b",
+      "evidence_path": "output/v13c/try5/vba/opening/DISCOVERY.json"
     }
   ]
 }
