@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.3c",
-  "stage": "prerelease",
-  "rom_file": "ND3_B3TJ_K_v1.3c.gba",
-  "patch_file": "ND3_B3TJ_K_v1.3c_FROM_J.bps",
-  "release_requested": "GitHub repository update and v1.3c prerelease requested. Hardware validation deferred until after release.",
+  "version": "1.4",
+  "stage": "stable",
+  "rom_file": "ND3_B3TJ_K_v1.4.gba",
+  "patch_file": "ND3_B3TJ_K_v1.4_FROM_J.bps",
+  "release_requested": "Publish approved RC1 as v1.4 stable with the same 16 MiB ROM. Hardware validation remains pending.",
   "completion_claim": "Known 5208 dialogue records reviewed; scoped build and runtime verification. No 100% translation, error-free, or full hardware compatibility claim."
 }
