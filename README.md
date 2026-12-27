@@ -10,6 +10,8 @@
 
 몬스터 도감의 설명이 바뀌기까지 걸리는 시간이 4프레임에서 2프레임으로 줄었습니다(mGBA·VBA Next 기준). 아이템·의상·상점 목록도 더 빨리 갱신됩니다. 마오 상점의 판매 합계를 바로잡고, 판매 대금을 전부 받을 수 없을 때 물품만 사라지던 문제를 두 상점에서 고쳤습니다.
 
+[v1.4 개발 기록 (한국어)](https://gimoxagros.tistory.com/92?lang=ko) · [v1.4 Development Notes (English)](https://gimoxagros.tistory.com/95)
+
 일본판 B3TJ 원본에 한 번만 적용하세요. RC1과 결과 ROM이 같아 RC1 사용자는 다시 패치할 필요가 없습니다. 실기 검수는 아직 진행하지 않았습니다.
 
 - [웹 패처](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri3-kor) · [패치 ZIP](https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.4/ND3_Korean_v1.4.zip) · [적용 안내](docs/RELEASE_README_V1_4.md) · [검증 기록](docs/FINAL_VALIDATION_V1_4.md)
