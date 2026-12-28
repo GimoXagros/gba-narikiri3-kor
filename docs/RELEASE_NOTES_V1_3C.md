@@ -1,3 +1,5 @@
+> v1.3c 시험판의 보관 기록입니다. 이 변경 사항은 [v1.4 정식판](RELEASE_NOTES_V1_4.md)에 포함되었습니다. [현재 패치 적용 방법](RELEASE_README_V1_4.md)
+
 # 나리키리 던전 3 한국어화 v1.3c 프리릴리즈
 
 아이템이나 의상 목록을 넘길 때 이전 줄과 새 줄의 글자가 잠깐 섞이는 현상을 고쳤습니다. 화면에 남아 있는 글자를 새 글자로 덮어썼기 때문입니다. 이제 이전 화면과 다음 화면의 글자 칸을 함께 확인하고, 방향키와 L·R 버튼 그림이 들어가는 칸은 따로 남겨 둡니다.
@@ -14,4 +16,4 @@ mGBA에서 아이템 목록을 284회, 몬스터 도감을 358회, 의상 목록
 
 기존 한국어 대사, 반각 공백, 줄바꿈과 문자열 위치를 유지합니다. 적용 후 크기는 16MiB입니다. ROM과 저장파일은 배포하지 않습니다.
 
-[적용 안내](https://github.com/GimoXagros/gba-narikiri3-kor/blob/v1.3c/docs/RELEASE_README_V1_3C.md) · [검증 기록](https://github.com/GimoXagros/gba-narikiri3-kor/blob/v1.3c/docs/FINAL_VALIDATION_V1_3C.md)
+[적용 안내](RELEASE_README_V1_3C.md) · [검증 기록](FINAL_VALIDATION_V1_3C.md)

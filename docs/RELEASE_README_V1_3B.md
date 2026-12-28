@@ -1,3 +1,5 @@
+> v1.3b 시험판의 보관 기록입니다. 이 변경 사항은 [v1.4 정식판](RELEASE_NOTES_V1_4.md)에 포함되었습니다. [현재 패치 적용 방법](RELEASE_README_V1_4.md)
+
 # 나리키리 던전3 한국어 패치 v1.3b 적용 안내
 
 v1.3b는 2026-10-30 공개한 프리릴리즈로, 일본판 B3TJ 원본에 적용하는 누적 BPS 패치이다. 기존 한국어화를 유지하며 대사, 설명, 목록과 안내문의 공백 표시 폭 및 줄바꿈 처리를 보완한다. 결과 크기는 16,777,216바이트이며 문자열 포인터와 저장 위치를 유지한다.
@@ -10,7 +12,7 @@ v1.3b는 2026-10-30 공개한 프리릴리즈로, 일본판 B3TJ 원본에 적�
 
 `ND3_B3TJ_K_v1.3b_FROM_J.bps`를 원본에 한 번 적용한다. 기존 한국어 ROM에 덧씌우거나 구판 IPS를 먼저 적용하지 않는다. 원본 ROM과 기존 저장파일을 보존하고 별도 폴더에서 적용한다.
 
-[v1.3b 릴리스 페이지](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b)의 `ND3_Korean_v1.3b.zip`을 새 폴더에 모두 푼다. `apply_development.py`, `bps.py`, `manifest.json`, BPS 파일을 같은 폴더에 둔 채 그 폴더에서 실행한다. 동봉 적용기는 Python 3의 표준 라이브러리를 사용하며 개발용 `requirements-dev.txt`를 설치할 필요는 없다.
+기존 배포 파일인 `ND3_Korean_v1.3b.zip`을 새 폴더에 모두 푼다. `apply_development.py`, `bps.py`, `manifest.json`, BPS 파일을 같은 폴더에 둔 채 그 폴더에서 실행한다. 동봉 적용기는 Python 3의 표준 라이브러리를 사용하며 개발용 `requirements-dev.txt`를 설치할 필요는 없다.
 
 ```powershell
 python -X utf8 apply_development.py '일본판.gba' --output 'ND3_B3TJ_K_v1.3b.gba'

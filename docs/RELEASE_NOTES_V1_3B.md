@@ -1,6 +1,8 @@
+> v1.3b 시험판의 보관 기록입니다. 이 변경 사항은 [v1.4 정식판](RELEASE_NOTES_V1_4.md)에 포함되었습니다. [현재 패치 적용 방법](RELEASE_README_V1_4.md)
+
 # v1.3b 변경 내용
 
-2026-10-30 [프리릴리즈로 공개](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b)했습니다.
+2026-10-30 프리릴리즈로 공개했습니다.
 
 v1.3a에서 넓은 공백이나 이른 줄바꿈이 남아 있던 대사·설명·도움말과 확인된 목록 표시를 보완합니다. 일본판 B3TJ에 한 번 적용하는 누적 BPS이며 결과는 16MiB입니다.
 
