@@ -8,6 +8,18 @@ Python 3.12와 3.14에서 `python -m unittest discover -s tests -v`로 합성 �
 fontTools는 현재 빌드 코드에서 직접 사용하지 않습니다. 이 검사는 ROM 재빌드,
 패치 재적용, 자연 진행·저장 또는 실기 검증을 대신하지 않습니다.
 
+## v1.4 정식판 소스 빌드
+
+게임에 패치를 적용하려면 [v1.4 적용 안내](RELEASE_README_V1_4.md)를 참고하세요. 소스에서 직접 빌드할 때는 저장소 루트에서 일본판 B3TJ 원본, 기존 1.1 IPS, ARM 도구 경로와 아직 존재하지 않는 출력 폴더를 지정합니다.
+
+```powershell
+python -X utf8 tools/build_v14.py --j '일본판.gba' --ips 'ToWN3(K) 1.1.ips' --toolchain 'C:\도구\gcc-arm-none-eabi\bin' --out output/v1.4-build
+```
+
+빌더는 이전 단계의 소스까지 순서대로 적용합니다. 시험판 태그나 배포 파일은 필요하지 않습니다. `ND3_B3TJ_K_v1.4.gba`와 `ND3_B3TJ_K_v1.4_FROM_J.bps`의 SHA-256을 [배포본 기준값](RELEASE_README_V1_4.md)과 대조하세요. 입력과 도구, 출력 파일의 해시는 `BUILD_MANIFEST.json`에 기록됩니다.
+
+아래는 이전 버전의 재현 절차입니다.
+
 ## v1.3b 소스 빌드
 
 같은 일본판·IPS와 ARM 도구로 v1.3a까지의 기준선을 재생성한 다음 `source/v13b/`를 적용합니다. 완성 한국어 ROM은 입력으로 사용하지 않습니다.

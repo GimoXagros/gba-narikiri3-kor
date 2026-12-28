@@ -1,6 +1,10 @@
-> 현재 검토용 프리릴리즈의 대사 수정 및 확인 범위는 [v1.1a 리포트](DIALOGUE_REVIEW_V1_1A.md)와 [적용 안내](PRERELEASE_README.md)를 참고하세요. 아래는 이전 단계의 조사·개발 기록입니다.
+# 나리키리 던전 3 한국어화 개발 기록
 
-# 나리키리 던전 3 한국어화 계승 — 현재 상태
+현재 정식판은 [v1.4](RELEASE_NOTES_V1_4.md)입니다. [적용 안내](RELEASE_README_V1_4.md)와 [검증 범위](FINAL_VALIDATION_V1_4.md)를 참고하세요.
+
+## v1.1a 개발 당시의 조사 기록
+
+[대사 수정 리포트](DIALOGUE_REVIEW_V1_1A.md) · [당시 적용 안내](PRERELEASE_README.md)
 
 2026-09-13. v1.1a 개발판 작업 중. 100% 완성판·공개 배포 후보가 아니다.
 
